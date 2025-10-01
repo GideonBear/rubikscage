@@ -20,22 +20,45 @@ impl Cage {
     }
 
     pub(crate) fn drop(&mut self, cube: u8, column: usize) {
+<<<<<<< Updated upstream
         assert!(column < 8, "Player violation: assert column < 8");
         assert!(cube < 6, "Player violation: assert cube < 6");
+||||||| Stash base
+        assert!(cube < 6);
+=======
+        assert!(column < 8, "Player violation: column");
+        assert!(cube < 6);
+>>>>>>> Stashed changes
 
         let c = &mut self.layers[0][column];
+<<<<<<< Updated upstream
         assert!(c.is_none(), "Player violation: Column is full");
+||||||| Stash base
+        if c.is_some() {
+            return Err("Column is full");
+        }
+=======
+        assert!(c.is_none());
+>>>>>>> Stashed changes
         *c = Some(cube);
 
         self.do_gravity();
     }
 
+<<<<<<< Updated upstream
     pub fn column_full(&self, column: usize) -> bool {
         self.layers[0][column].is_some()
     }
 
     pub(crate) fn rotate(&mut self, layer: usize, clockwise: bool) {
         assert!(layer < 3, "Player violation: assert layer < 3");
+||||||| Stash base
+    pub fn rotate(&mut self, layer: usize, clockwise: bool) {
+        assert!(layer <= 2);
+=======
+    pub(crate) fn rotate(&mut self, layer: usize, clockwise: bool) {
+        assert!(layer <= 2);
+>>>>>>> Stashed changes
 
         let layer = &mut self.layers[layer];
 

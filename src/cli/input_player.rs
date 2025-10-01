@@ -63,12 +63,29 @@ impl Player for InputPlayer {
                     }
                     let index = match self.stock.iter().position(|&x| x == cube) {
                         Some(i) => i,
+<<<<<<< Updated upstream
                         None => {
                             println!("Cube not in stock");
                             continue;
                         },
+||||||| Stash base
+                        None => {
+                            println!("Cube not in stock");
+                            continue;
+                        }
+=======
+                        None => println!("Cube not in stock"),
+>>>>>>> Stashed changes
                     };
                     self.stock.swap_remove(index);
+<<<<<<< Updated upstream
+||||||| Stash base
+                    if let Err(s) = cage.drop(cube, column) {
+                        println!("{}", s);
+                    }
+=======
+                    // TODO: check if column is not blocked
+>>>>>>> Stashed changes
                     return Move::Drop(cube, column)
                 }
                 ['r', layer, cw] => {
