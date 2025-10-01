@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 use std::iter::zip;
+=======
+use std::iter::{repeat_with, zip};
+>>>>>>> Stashed changes
 use crate::Cage;
 use crate::cage::Move;
 use crate::Player;
